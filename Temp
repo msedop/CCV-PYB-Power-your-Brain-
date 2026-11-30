@@ -1,111 +1,92 @@
+%runfile C:/Users/msedo/Downloads/CCV_Stef_MA_FULL_CORRECTED.py --wdir
+Extracting EDF parameters from C:\Users\msedo\Documents\Power Your Brain\STIM_1_25_11_2026\STIM_1_25112026.edf...
+Setting channel info structure...
+Creating raw.info structure...
+c:\users\msedo\downloads\ccv_stef_ma_full_corrected.py:133: RuntimeWarning: Channels contain different highpass filters. Highest filter setting will be stored.
+  raw = mne.io.read_raw_edf(edf_path, preload=True)
+Reading 0 ... 4004999  =      0.000 ...  8009.998 secs...
+<Info | 8 non-empty values
+ bads: []
+ ch_names: P8, T8, F8, F4, C4, P4, EOG2, EOG1, Fz, Cz, O1, Oz, O2, Pz, P3, ...
+ chs: 23 EEG
+ custom_ref_applied: False
+ highpass: 0.1 Hz
+ lowpass: 250.0 Hz
+ meas_date: 2026-11-25 13:43:57 UTC
+ nchan: 23
+ projs: []
+ sfreq: 500.0 Hz
+ subject_info: <subject_info | his_id: N/A>
+>
+                     Fecha: 25/11/2026 NHC: 2115448                   Unnamed: 2
+                                Evento         Hora Mental Workload Rating (1-5)
+              Ojos Cerrados (Baseline)     13:44:15                            -
+                        Ojos Abiertos      13:45:31                            -
+                     Apertura Esternal     14:00:00                          NaN
+                             Disección     14:10:00                          NaN
+Inicio Circulación Extracorporea (CEC)     14:19:00                          NaN
+                        Clampaje Aorta     14:42:00                          NaN
+                               Cirugía     14:47:00                          NaN
+                     Desclampaje Aorta     15:56:00                          NaN
 ---------------------------------------------------------------------------
-ValueError                                Traceback (most recent call last)
-File c:\users\msedo\downloads\ccv_stef_ma_wpli2_only_full.py:2040
-   2038 X = scaler.fit_transform(num)  # rows = stat_event_labels
-   2039 pca = PCA(n_components=min(6, X.shape[1]))
--> 2040 scores = pca.fit_transform(X)  # event scores in PC space
-   2041 loadings = pd.DataFrame(pca.components_.T, index=num.columns, columns=[f"PC{i+1}" for i in range(pca.n_components_)])
-   2042 explained = pca.explained_variance_ratio_
+KeyError                                  Traceback (most recent call last)
+File ~\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\indexes\base.py:3641, in Index.get_loc(self, key)
+   3640 try:
+-> 3641     return self._engine.get_loc(casted_key)
+   3642 except KeyError as err:
 
-File ~\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\sklearn\utils\_set_output.py:316, in _wrap_method_output.<locals>.wrapped(self, X, *args, **kwargs)
-    314 @wraps(f)
-    315 def wrapped(self, X, *args, **kwargs):
---> 316     data_to_wrap = f(self, X, *args, **kwargs)
-    317     if isinstance(data_to_wrap, tuple):
-    318         # only wrap the first output for cross decomposition
-    319         return_tuple = (
-    320             _wrap_data_with_container(method, data_to_wrap[0], X, self),
-    321             *data_to_wrap[1:],
-    322         )
+File pandas/_libs/index.pyx:168, in pandas._libs.index.IndexEngine.get_loc()
+--> 168 'Could not get source, probably due dynamically evaluated source code.'
 
-File ~\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\sklearn\base.py:1336, in _fit_context.<locals>.decorator.<locals>.wrapper(estimator, *args, **kwargs)
-   1329     estimator._validate_params()
-   1331 with config_context(
-   1332     skip_parameter_validation=(
-   1333         prefer_skip_nested_validation or global_skip_validation
-   1334     )
-   1335 ):
--> 1336     return fit_method(estimator, *args, **kwargs)
+File pandas/_libs/index.pyx:197, in pandas._libs.index.IndexEngine.get_loc()
+--> 197 'Could not get source, probably due dynamically evaluated source code.'
 
-File ~\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\sklearn\decomposition\_pca.py:466, in PCA.fit_transform(self, X, y)
-    443 @_fit_context(prefer_skip_nested_validation=True)
-    444 def fit_transform(self, X, y=None):
-    445     """Fit the model with X and apply the dimensionality reduction on X.
-    446 
-    447     Parameters
-   (...)    464     C-ordered array, use 'np.ascontiguousarray'.
-    465     """
---> 466     U, S, _, X, x_is_centered, xp = self._fit(X)
-    467     if U is not None:
-    468         U = U[:, : self.n_components_]
+File pandas/_libs/hashtable_class_helper.pxi:7668, in pandas._libs.hashtable.PyObjectHashTable.get_item()
+-> 7668 'Could not get source, probably due dynamically evaluated source code.'
 
-File ~\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\sklearn\decomposition\_pca.py:503, in PCA._fit(self, X)
-    493     raise ValueError(
-    494         "PCA with svd_solver='arpack' is not supported for Array API inputs."
-    495     )
-    497 # Validate the data, without ever forcing a copy as any solver that
-    498 # supports sparse input data and the `covariance_eigh` solver are
-    499 # written in a way to avoid the need for any inplace modification of
-    500 # the input data contrary to the other solvers.
-    501 # The copy will happen
-    502 # later, only if needed, once the solver negotiation below is done.
---> 503 X = validate_data(
-    504     self,
-    505     X,
-    506     dtype=[xp.float64, xp.float32],
-    507     force_writeable=True,
-    508     accept_sparse=("csr", "csc"),
-    509     ensure_2d=True,
-    510     copy=False,
-    511 )
-    512 self._fit_svd_solver = self.svd_solver
-    513 if self._fit_svd_solver == "auto" and issparse(X):
+File pandas/_libs/hashtable_class_helper.pxi:7676, in pandas._libs.hashtable.PyObjectHashTable.get_item()
+-> 7676 'Could not get source, probably due dynamically evaluated source code.'
 
-File ~\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\sklearn\utils\validation.py:2902, in validate_data(_estimator, X, y, reset, validate_separately, skip_check_array, **check_params)
-   2900         out = X, y
-   2901 elif not no_val_X and no_val_y:
--> 2902     out = check_array(X, input_name="X", **check_params)
-   2903 elif no_val_X and not no_val_y:
-   2904     out = _check_y(y, **check_params)
+KeyError: 'Evento'
 
-File ~\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\sklearn\utils\validation.py:1074, in check_array(array, accept_sparse, accept_large_sparse, dtype, order, copy, force_writeable, ensure_all_finite, ensure_non_negative, ensure_2d, allow_nd, ensure_min_samples, ensure_min_features, estimator, input_name)
-   1068     raise ValueError(
-   1069         f"Found array with dim {array.ndim},"
-   1070         f" while dim <= 2 is required{context}."
-   1071     )
-   1073 if ensure_all_finite:
--> 1074     _assert_all_finite(
-   1075         array,
-   1076         input_name=input_name,
-   1077         estimator_name=estimator_name,
-   1078         allow_nan=ensure_all_finite == "allow-nan",
-   1079     )
-   1081 if copy:
-   1082     if _is_numpy_namespace(xp):
-   1083         # only make a copy if `array` and `array_orig` may share memory`
+The above exception was the direct cause of the following exception:
 
-File ~\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\sklearn\utils\validation.py:133, in _assert_all_finite(X, allow_nan, msg_dtype, estimator_name, input_name)
-    130 if first_pass_isfinite:
-    131     return
---> 133 _assert_all_finite_element_wise(
-    134     X,
-    135     xp=xp,
-    136     allow_nan=allow_nan,
-    137     msg_dtype=msg_dtype,
-    138     estimator_name=estimator_name,
-    139     input_name=input_name,
-    140 )
+KeyError                                  Traceback (most recent call last)
+File c:\users\msedo\downloads\ccv_stef_ma_full_corrected.py:194
+    192 description_list = []
+    193 for idx, row in df.iterrows():
+--> 194     event = row['Evento']
+    195     time_obj = row['Hora 1']  # datetime.time object
+    196     event_seconds = time_obj.hour * 3600 + time_obj.minute * 60 + getattr(time_obj, 'second', 0)
 
-File ~\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\sklearn\utils\validation.py:182, in _assert_all_finite_element_wise(X, xp, allow_nan, msg_dtype, estimator_name, input_name)
-    165 if estimator_name and input_name == "X" and has_nan_error:
-    166     # Improve the error message on how to handle missing values in
-    167     # scikit-learn.
-    168     msg_err += (
-    169         f"\n{estimator_name} does not accept missing values"
-    170         " encoded as NaN natively. For supervised learning, you might want"
-   (...)    180         "#estimators-that-handle-nan-values"
-    181     )
---> 182 raise ValueError(msg_err)
+File ~\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\series.py:959, in Series.__getitem__(self, key)
+    954     key = unpack_1tuple(key)
+    956 elif key_is_scalar:
+    957     # Note: GH#50617 in 3.0 we changed int key to always be treated as
+    958     #  a label, matching DataFrame behavior.
+--> 959     return self._get_value(key)
+    961 # Convert generator to list before going through hashable part
+    962 # (We will iterate through the generator there to check for slices)
+    963 if is_iterator(key):
 
-ValueError: Input X contains NaN.
-PCA does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values
+File ~\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\series.py:1046, in Series._get_value(self, label, takeable)
+   1043     return self._values[label]
+   1045 # Similar to Index.get_value, but we do not fall back to positional
+-> 1046 loc = self.index.get_loc(label)
+   1048 if is_integer(loc):
+   1049     return self._values[loc]
+
+File ~\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\indexes\base.py:3648, in Index.get_loc(self, key)
+   3643     if isinstance(casted_key, slice) or (
+   3644         isinstance(casted_key, abc.Iterable)
+   3645         and any(isinstance(x, slice) for x in casted_key)
+   3646     ):
+   3647         raise InvalidIndexError(key) from err
+-> 3648     raise KeyError(key) from err
+   3649 except TypeError:
+   3650     # If we have a listlike key, _check_indexing_error will raise
+   3651     #  InvalidIndexError. Otherwise we fall through and re-raise
+   3652     #  the TypeError.
+   3653     self._check_indexing_error(key)
+
+KeyError: 'Evento'
