@@ -1,8 +1,8 @@
-%runfile C:/Users/msedo/Downloads/CCV_Stef_MA_FULL_CORRECTED.py --wdir
-Extracting EDF parameters from C:\Users\msedo\Documents\Power Your Brain\STIM_1_25_11_2026\STIM_1_25112026.edf...
+C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\python.exe "C:\Users\msedo\Documents\Power Your Brain\CCV_Stef_MA.py" 
+Extracting EDF parameters from C:\Users\msedo\Documents\Power Your Brain\STIM_1_25_11_2026\STIM_1_25112026_Fz.edf...
 Setting channel info structure...
 Creating raw.info structure...
-c:\users\msedo\downloads\ccv_stef_ma_full_corrected.py:133: RuntimeWarning: Channels contain different highpass filters. Highest filter setting will be stored.
+C:\Users\msedo\Documents\Power Your Brain\CCV_Stef_MA.py:68: RuntimeWarning: Channels contain different highpass filters. Highest filter setting will be stored.
   raw = mne.io.read_raw_edf(edf_path, preload=True)
 Reading 0 ... 4004999  =      0.000 ...  8009.998 secs...
 <Info | 8 non-empty values
@@ -18,75 +18,50 @@ Reading 0 ... 4004999  =      0.000 ...  8009.998 secs...
  sfreq: 500.0 Hz
  subject_info: <subject_info | his_id: N/A>
 >
-                     Fecha: 25/11/2026 NHC: 2115448                   Unnamed: 2
-                                Evento         Hora Mental Workload Rating (1-5)
-              Ojos Cerrados (Baseline)     13:44:15                            -
-                        Ojos Abiertos      13:45:31                            -
-                     Apertura Esternal     14:00:00                          NaN
-                             Disección     14:10:00                          NaN
-Inicio Circulación Extracorporea (CEC)     14:19:00                          NaN
-                        Clampaje Aorta     14:42:00                          NaN
-                               Cirugía     14:47:00                          NaN
-                     Desclampaje Aorta     15:56:00                          NaN
----------------------------------------------------------------------------
-KeyError                                  Traceback (most recent call last)
-File ~\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\indexes\base.py:3641, in Index.get_loc(self, key)
-   3640 try:
--> 3641     return self._engine.get_loc(casted_key)
-   3642 except KeyError as err:
+                                Evento   Hora 1 Mental Workload Rating (1-5)
+              Ojos Cerrados (Baseline) 13:44:15                            -
+                        Ojos Abiertos  13:45:31                            -
+                     Apertura Esternal 14:00:00                          NaN
+                             Disección 14:10:00                          NaN
+Inicio Circulación Extracorporea (CEC) 14:19:00                          NaN
+                        Clampaje Aorta 14:42:00                          NaN
+                               Cirugía 14:47:00                          NaN
+                     Desclampaje Aorta 15:54:00                          NaN
+Using qt as 2D backend.
+{'HR(bpm)': {'low': nan, 'high': nan}, 'SpO2(%)': {'low': nan, 'high': nan}, 'PI(%)': {'low': nan, 'high': nan}, 'RR(rpm)': {'low': nan, 'high': nan}, 'PR(bpm)': {'low': nan, 'high': nan}}
+Traceback (most recent call last):
+  File "C:\Users\msedo\Documents\Power Your Brain\CCV_Stef_MA.py", line 226, in <module>
+    phys_means = event_phys[['HR(bpm)', 'SpO2(%)', 'PI(%)', 'RR(rpm)', 'PR(bpm)']].apply(pd.to_numeric, errors='coerce').mean()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\util\_decorators.py", line 336, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\frame.py", line 14461, in mean
+    result = super().mean(
+             ^^^^^^^^^^^^^
+  File "C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\generic.py", line 11831, in mean
+    return self._stat_function(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\generic.py", line 11785, in _stat_function
+    return self._reduce(
+           ^^^^^^^^^^^^^
+  File "C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\frame.py", line 13621, in _reduce
+    res = df._mgr.reduce(blk_func)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\internals\managers.py", line 1673, in reduce
+    res_blocks = [blk.reduce(func) for blk in self.blocks]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\internals\managers.py", line 1673, in <listcomp>
+    res_blocks = [blk.reduce(func) for blk in self.blocks]
+                  ^^^^^^^^^^^^^^^^
+  File "C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\internals\blocks.py", line 358, in reduce
+    result = func(self.values)
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\frame.py", line 13549, in blk_func
+    return values._reduce(name, skipna=skipna, keepdims=True, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\arrays\string_.py", line 967, in _reduce
+    raise TypeError(f"Cannot perform reduction '{name}' with string dtype")
+TypeError: Cannot perform reduction 'mean' with string dtype
 
-File pandas/_libs/index.pyx:168, in pandas._libs.index.IndexEngine.get_loc()
---> 168 'Could not get source, probably due dynamically evaluated source code.'
-
-File pandas/_libs/index.pyx:197, in pandas._libs.index.IndexEngine.get_loc()
---> 197 'Could not get source, probably due dynamically evaluated source code.'
-
-File pandas/_libs/hashtable_class_helper.pxi:7668, in pandas._libs.hashtable.PyObjectHashTable.get_item()
--> 7668 'Could not get source, probably due dynamically evaluated source code.'
-
-File pandas/_libs/hashtable_class_helper.pxi:7676, in pandas._libs.hashtable.PyObjectHashTable.get_item()
--> 7676 'Could not get source, probably due dynamically evaluated source code.'
-
-KeyError: 'Evento'
-
-The above exception was the direct cause of the following exception:
-
-KeyError                                  Traceback (most recent call last)
-File c:\users\msedo\downloads\ccv_stef_ma_full_corrected.py:194
-    192 description_list = []
-    193 for idx, row in df.iterrows():
---> 194     event = row['Evento']
-    195     time_obj = row['Hora 1']  # datetime.time object
-    196     event_seconds = time_obj.hour * 3600 + time_obj.minute * 60 + getattr(time_obj, 'second', 0)
-
-File ~\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\series.py:959, in Series.__getitem__(self, key)
-    954     key = unpack_1tuple(key)
-    956 elif key_is_scalar:
-    957     # Note: GH#50617 in 3.0 we changed int key to always be treated as
-    958     #  a label, matching DataFrame behavior.
---> 959     return self._get_value(key)
-    961 # Convert generator to list before going through hashable part
-    962 # (We will iterate through the generator there to check for slices)
-    963 if is_iterator(key):
-
-File ~\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\series.py:1046, in Series._get_value(self, label, takeable)
-   1043     return self._values[label]
-   1045 # Similar to Index.get_value, but we do not fall back to positional
--> 1046 loc = self.index.get_loc(label)
-   1048 if is_integer(loc):
-   1049     return self._values[loc]
-
-File ~\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\indexes\base.py:3648, in Index.get_loc(self, key)
-   3643     if isinstance(casted_key, slice) or (
-   3644         isinstance(casted_key, abc.Iterable)
-   3645         and any(isinstance(x, slice) for x in casted_key)
-   3646     ):
-   3647         raise InvalidIndexError(key) from err
--> 3648     raise KeyError(key) from err
-   3649 except TypeError:
-   3650     # If we have a listlike key, _check_indexing_error will raise
-   3651     #  InvalidIndexError. Otherwise we fall through and re-raise
-   3652     #  the TypeError.
-   3653     self._check_indexing_error(key)
-
-KeyError: 'Evento'
+Process finished with exit code 1
