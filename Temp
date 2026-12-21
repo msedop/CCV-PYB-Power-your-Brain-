@@ -1,25 +1,11 @@
+C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_Two_EDF.py:266: RuntimeWarning: Channels contain different highpass filters. Highest filter setting will be stored.
+  baseline_raw = mne.io.read_raw_edf(BASELINE_EDF_FILE, preload=True)
 Traceback (most recent call last):
-  File "C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\indexes\base.py", line 3641, in get_loc
-    return self._engine.get_loc(casted_key)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "pandas/_libs/index.pyx", line 168, in pandas._libs.index.IndexEngine.get_loc
-  File "pandas/_libs/index.pyx", line 197, in pandas._libs.index.IndexEngine.get_loc
-  File "pandas/_libs/hashtable_class_helper.pxi", line 7668, in pandas._libs.hashtable.PyObjectHashTable.get_item
-  File "pandas/_libs/hashtable_class_helper.pxi", line 7676, in pandas._libs.hashtable.PyObjectHashTable.get_item
-KeyError: 'Evento'
+  File "C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_Two_EDF.py", line 308, in <module>
+    baseline_start, baseline_onsets, baseline_durations = annotate_recording(
+                                                          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_Two_EDF.py", line 292, in annotate_recording
+    raise ValueError(f'Event time {value} does not uniquely fall inside EDF starting {start}.')
+ValueError: Event time 10:50:00 does not uniquely fall inside EDF starting 2026-12-15 11:09:08+00:00.
 
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian.py", line 336, in <module>
-    event = row['Evento']
-            ~~~^^^^^^^^^^
-  File "C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\series.py", line 959, in __getitem__
-    return self._get_value(key)
-           ^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\series.py", line 1046, in _get_value
-    loc = self.index.get_loc(label)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\Lib\site-packages\pandas\core\indexes\base.py", line 3648, in get_loc
-    raise KeyError(key) from err
-KeyError: 'Evento'
+Process finished with exit code 1
