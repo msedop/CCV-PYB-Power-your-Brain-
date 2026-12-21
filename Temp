@@ -1,10 +1,95 @@
-C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\python.exe "C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian.py" 
-Traceback (most recent call last):
-  File "C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian.py", line 191, in <module>
-    param_df = load_physiology_csv(PARAM_CSV)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian.py", line 173, in load_physiology_csv
-    raise ValueError(
-ValueError: Conflicting physiology measurements share a timestamp. Review the device export before choosing a deduplication rule.
+# ================= Duplicate timestamp handling =================
 
-Process finished with exit code 1
+frame = frame.sort_values('Time', kind='stable')
+
+duplicate_rows = frame.loc[
+    frame.duplicated('Time', keep=False)
+].copy()
+
+n_duplicates = int(frame.duplicated('Time').sum())
+n_conflicting = 0
+
+if not duplicate_rows.empty:
+
+    conflicts = (
+        duplicate_rows
+        .groupby('Time')[PHYS_COLS]
+        .nunique(dropna=False)
+    )
+
+    conflicting_mask = (conflicts > 1).any(axis=1)
+    conflicting_times = conflicts.index[conflicting_mask]
+
+    n_conflicting = len(conflicting_times)
+
+    print(
+        f'Duplicate timestamps: {len(conflicts)}'
+    )
+
+    print(
+        f'Conflicting timestamps: {n_conflicting}'
+    )
+
+    # Preserve the original duplicated measurements for inspection.
+    duplicate_rows.to_csv(
+        RESULTS_DIR / 'physiology_duplicate_rows.csv',
+        index=False
+    )
+
+    if n_conflicting > 0:
+
+        conflicting_rows = duplicate_rows.loc[
+            duplicate_rows['Time'].isin(conflicting_times)
+        ]
+
+        conflicting_rows.to_csv(
+            RESULTS_DIR / 'physiology_conflicting_rows.csv',
+            index=False
+        )
+
+        warnings.warn(
+            f'{n_conflicting} conflicting physiological timestamps. '
+            f'Applying policy: {PHYS_DUPLICATE_POLICY}'
+        )
+
+    if PHYS_DUPLICATE_POLICY == 'median':
+
+        frame = (
+            frame.groupby('Time', as_index=False)[PHYS_COLS]
+            .median()
+        )
+
+    elif PHYS_DUPLICATE_POLICY == 'mean':
+
+        frame = (
+            frame.groupby('Time', as_index=False)[PHYS_COLS]
+            .mean()
+        )
+
+    elif PHYS_DUPLICATE_POLICY in ('first', 'last'):
+
+        frame = frame.drop_duplicates(
+            'Time',
+            keep=PHYS_DUPLICATE_POLICY
+        )
+
+    elif PHYS_DUPLICATE_POLICY == 'raise':
+
+        if n_conflicting > 0:
+            raise ValueError(
+                'Conflicting physiological timestamps detected.'
+            )
+
+        frame = frame.drop_duplicates(
+            'Time', keep='first'
+        )
+
+    else:
+        raise ValueError(
+            f'Unknown duplicate policy: {PHYS_DUPLICATE_POLICY}'
+        )
+
+frame = frame.sort_values('Time').reset_index(drop=True)
+
+print(f'Duplicate rows consolidated: {n_duplicates}')
+print(f'Conflicting timestamps resolved: {n_conflicting}')
