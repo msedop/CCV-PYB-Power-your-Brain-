@@ -1,11 +1,27 @@
-C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_Two_EDF.py:266: RuntimeWarning: Channels contain different highpass filters. Highest filter setting will be stored.
+Reading 0 ... 160999  =      0.000 ...   321.998 secs...
+<Info | 8 non-empty values
+ bads: []
+ ch_names: P8, T8, F8, F4, C4, P4, EOG2, EOG1, Fz, Cz, O1, Oz, O2, Pz, P3, ...
+ chs: 23 EEG
+ custom_ref_applied: False
+ highpass: 0.1 Hz
+ lowpass: 250.0 Hz
+ meas_date: 2026-12-15 10:50:08 UTC
+ nchan: 23
+ projs: []
+ sfreq: 500.0 Hz
+ subject_info: <subject_info | his_id: N/A>
+>
+Extracting EDF parameters from C:\Users\msedo\Documents\Power Your Brain\STIM_2_15_12_2026\baseline.edf...
+Setting channel info structure...
+Creating raw.info structure...
+Reading 0 ... 3684499  =      0.000 ...  7368.998 secs...
+C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_Two_EDF_ClockFix.py:267: RuntimeWarning: Channels contain different highpass filters. Highest filter setting will be stored.
   baseline_raw = mne.io.read_raw_edf(BASELINE_EDF_FILE, preload=True)
 Traceback (most recent call last):
-  File "C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_Two_EDF.py", line 308, in <module>
-    baseline_start, baseline_onsets, baseline_durations = annotate_recording(
-                                                          ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_Two_EDF.py", line 292, in annotate_recording
+  File "C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_Two_EDF_ClockFix.py", line 325, in <module>
+    main_start, main_onsets, main_durations, _ = annotate_recording(
+                                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_Two_EDF_ClockFix.py", line 300, in annotate_recording
     raise ValueError(f'Event time {value} does not uniquely fall inside EDF starting {start}.')
-ValueError: Event time 10:50:00 does not uniquely fall inside EDF starting 2026-12-15 11:09:08+00:00.
-
-Process finished with exit code 1
+ValueError: Event time 13:17:00 does not uniquely fall inside EDF starting 2026-12-15 10:50:08+00:00.
