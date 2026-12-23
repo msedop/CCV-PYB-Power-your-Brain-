@@ -1,61 +1,79 @@
-from pathlib import Path
-import mne
+Directory exists: True
+Number of FIF files found: 5
+C:\Users\msedo\AppData\Roaming\JetBrains\PyCharm2026.3\scratches\scratch.py:31: RuntimeWarning: This filename (C:\Users\msedo\Documents\Power Your Brain\Prueba 6 01_10_2025\Event_segments\cleaned_seg_001.fif) does not conform to MNE naming conventions. All raw files should end with raw.fif, raw_sss.fif, raw_tsss.fif, _meg.fif, _eeg.fif, _ieeg.fif, raw.fif.gz, raw_sss.fif.gz, raw_tsss.fif.gz, _meg.fif.gz, _eeg.fif.gz or _ieeg.fif.gz
+  raw = mne.io.read_raw_fif(
 
-SEGMENTS_DIR = Path(
-    r"C:\Users\msedo\Documents\Power Your Brain"
-    r"\STIM_2_15_12_2026"
-    r"\Outputs_Neurohoop_Physio_Two_EDF"
-    r"\Event_segments"
-)
+============================================================
+File: cleaned_seg_001.fif
+Duration: 22.00 min
+Channels: 19
+Sampling frequency: 256.0 Hz
+Number of annotations: 0
+Surgical labels: []
 
-print("Searching in:", SEGMENTS_DIR)
-print("Directory exists:", SEGMENTS_DIR.exists())
+All annotations:
+Empty DataFrame
+Columns: [onset, duration, description]
+Index: []
+C:\Users\msedo\AppData\Roaming\JetBrains\PyCharm2026.3\scratches\scratch.py:31: RuntimeWarning: This filename (C:\Users\msedo\Documents\Power Your Brain\Prueba 6 01_10_2025\Event_segments\cleaned_seg_002.fif) does not conform to MNE naming conventions. All raw files should end with raw.fif, raw_sss.fif, raw_tsss.fif, _meg.fif, _eeg.fif, _ieeg.fif, raw.fif.gz, raw_sss.fif.gz, raw_tsss.fif.gz, _meg.fif.gz, _eeg.fif.gz or _ieeg.fif.gz
+  raw = mne.io.read_raw_fif(
 
-if not SEGMENTS_DIR.is_dir():
-    raise FileNotFoundError(
-        f"Directory not found: {SEGMENTS_DIR}"
-    )
+============================================================
+File: cleaned_seg_002.fif
+Duration: 67.00 min
+Channels: 19
+Sampling frequency: 256.0 Hz
+Number of annotations: 0
+Surgical labels: []
 
-# Find all FIF files, regardless of naming convention
-fif_files = sorted(SEGMENTS_DIR.glob("*.fif"))
+All annotations:
+Empty DataFrame
+Columns: [onset, duration, description]
+Index: []
+C:\Users\msedo\AppData\Roaming\JetBrains\PyCharm2026.3\scratches\scratch.py:31: RuntimeWarning: This filename (C:\Users\msedo\Documents\Power Your Brain\Prueba 6 01_10_2025\Event_segments\cleaned_seg_003.fif) does not conform to MNE naming conventions. All raw files should end with raw.fif, raw_sss.fif, raw_tsss.fif, _meg.fif, _eeg.fif, _ieeg.fif, raw.fif.gz, raw_sss.fif.gz, raw_tsss.fif.gz, _meg.fif.gz, _eeg.fif.gz or _ieeg.fif.gz
+  raw = mne.io.read_raw_fif(
 
-print(f"Number of FIF files found: {len(fif_files)}")
+============================================================
+File: cleaned_seg_003.fif
+Duration: 19.00 min
+Channels: 19
+Sampling frequency: 256.0 Hz
+Number of annotations: 0
+Surgical labels: []
 
-if not fif_files:
-    print("\nFiles available in directory:")
+All annotations:
+Empty DataFrame
+Columns: [onset, duration, description]
+Index: []
+C:\Users\msedo\AppData\Roaming\JetBrains\PyCharm2026.3\scratches\scratch.py:31: RuntimeWarning: This filename (C:\Users\msedo\Documents\Power Your Brain\Prueba 6 01_10_2025\Event_segments\cleaned_seg_004.fif) does not conform to MNE naming conventions. All raw files should end with raw.fif, raw_sss.fif, raw_tsss.fif, _meg.fif, _eeg.fif, _ieeg.fif, raw.fif.gz, raw_sss.fif.gz, raw_tsss.fif.gz, _meg.fif.gz, _eeg.fif.gz or _ieeg.fif.gz
+  raw = mne.io.read_raw_fif(
 
-    for file in SEGMENTS_DIR.iterdir():
-        print(file.name)
+============================================================
+File: cleaned_seg_004.fif
+Duration: 45.00 min
+Channels: 19
+Sampling frequency: 256.0 Hz
+Number of annotations: 0
+Surgical labels: []
 
-    raise FileNotFoundError("No FIF files found.")
+All annotations:
+Empty DataFrame
+Columns: [onset, duration, description]
+Index: []
+C:\Users\msedo\AppData\Roaming\JetBrains\PyCharm2026.3\scratches\scratch.py:31: RuntimeWarning: This filename (C:\Users\msedo\Documents\Power Your Brain\Prueba 6 01_10_2025\Event_segments\cleaned_seg_005.fif) does not conform to MNE naming conventions. All raw files should end with raw.fif, raw_sss.fif, raw_tsss.fif, _meg.fif, _eeg.fif, _ieeg.fif, raw.fif.gz, raw_sss.fif.gz, raw_tsss.fif.gz, _meg.fif.gz, _eeg.fif.gz or _ieeg.fif.gz
+  raw = mne.io.read_raw_fif(
 
-for fif_file in fif_files:
+============================================================
+File: cleaned_seg_005.fif
+Duration: 21.70 min
+Channels: 19
+Sampling frequency: 256.0 Hz
+Number of annotations: 0
+Surgical labels: []
 
-    raw = mne.io.read_raw_fif(
-        fif_file,
-        preload=False,
-        verbose=False
-    )
+All annotations:
+Empty DataFrame
+Columns: [onset, duration, description]
+Index: []
 
-    duration = raw.n_times / raw.info["sfreq"]
-
-    surgical_labels = sorted({
-        str(label)
-        for label in raw.annotations.description
-        if not str(label).lower().startswith(
-            ("bad", "edge")
-        )
-    })
-
-    print("\n" + "=" * 60)
-    print(f"File: {fif_file.name}")
-    print(f"Duration: {duration / 60:.2f} min")
-    print(f"Channels: {len(raw.ch_names)}")
-    print(f"Sampling frequency: {raw.info['sfreq']} Hz")
-    print(f"Number of annotations: {len(raw.annotations)}")
-    print(f"Surgical labels: {surgical_labels}")
-
-    print("\nAll annotations:")
-    print(raw.annotations.to_data_frame())
-
-    raw.close()
+Process finished with exit code 0
