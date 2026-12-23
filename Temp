@@ -3,11 +3,33 @@ import mne
 
 SEGMENTS_DIR = Path(
     r"C:\Users\msedo\Documents\Power Your Brain"
-    r"\YOUR_SESSION\Outputs_Neurohoop_Physio_Corrected"
+    r"\STIM_2_15_12_2026"
+    r"\Outputs_Neurohoop_Physio_Two_EDF"
     r"\Event_segments"
 )
 
-for fif_file in sorted(SEGMENTS_DIR.glob("event_*_raw.fif")):
+print("Searching in:", SEGMENTS_DIR)
+print("Directory exists:", SEGMENTS_DIR.exists())
+
+if not SEGMENTS_DIR.is_dir():
+    raise FileNotFoundError(
+        f"Directory not found: {SEGMENTS_DIR}"
+    )
+
+# Find all FIF files, regardless of naming convention
+fif_files = sorted(SEGMENTS_DIR.glob("*.fif"))
+
+print(f"Number of FIF files found: {len(fif_files)}")
+
+if not fif_files:
+    print("\nFiles available in directory:")
+
+    for file in SEGMENTS_DIR.iterdir():
+        print(file.name)
+
+    raise FileNotFoundError("No FIF files found.")
+
+for fif_file in fif_files:
 
     raw = mne.io.read_raw_fif(
         fif_file,
@@ -28,6 +50,9 @@ for fif_file in sorted(SEGMENTS_DIR.glob("event_*_raw.fif")):
     print("\n" + "=" * 60)
     print(f"File: {fif_file.name}")
     print(f"Duration: {duration / 60:.2f} min")
+    print(f"Channels: {len(raw.ch_names)}")
+    print(f"Sampling frequency: {raw.info['sfreq']} Hz")
+    print(f"Number of annotations: {len(raw.annotations)}")
     print(f"Surgical labels: {surgical_labels}")
 
     print("\nAll annotations:")
