@@ -1,79 +1,11 @@
-Directory exists: True
-Number of FIF files found: 5
-C:\Users\msedo\AppData\Roaming\JetBrains\PyCharm2026.3\scratches\scratch.py:31: RuntimeWarning: This filename (C:\Users\msedo\Documents\Power Your Brain\Prueba 6 01_10_2025\Event_segments\cleaned_seg_001.fif) does not conform to MNE naming conventions. All raw files should end with raw.fif, raw_sss.fif, raw_tsss.fif, _meg.fif, _eeg.fif, _ieeg.fif, raw.fif.gz, raw_sss.fif.gz, raw_tsss.fif.gz, _meg.fif.gz, _eeg.fif.gz or _ieeg.fif.gz
-  raw = mne.io.read_raw_fif(
 
-============================================================
-File: cleaned_seg_001.fif
-Duration: 22.00 min
-Channels: 19
-Sampling frequency: 256.0 Hz
-Number of annotations: 0
-Surgical labels: []
+C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\python.exe "C:\Users\msedo\Documents\Power Your Brain\CCV_Stef_MA_FULL_CORRECTED_Neurohoop_Physio.py" 
+Traceback (most recent call last):
+  File "C:\Users\msedo\Documents\Power Your Brain\CCV_Stef_MA_FULL_CORRECTED_Neurohoop_Physio.py", line 191, in <module>
+    param_df = load_physiology_csv(PARAM_CSV)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\msedo\Documents\Power Your Brain\CCV_Stef_MA_FULL_CORRECTED_Neurohoop_Physio.py", line 173, in load_physiology_csv
+    raise ValueError(
+ValueError: Conflicting physiology measurements share a timestamp. Review the device export before choosing a deduplication rule.
 
-All annotations:
-Empty DataFrame
-Columns: [onset, duration, description]
-Index: []
-C:\Users\msedo\AppData\Roaming\JetBrains\PyCharm2026.3\scratches\scratch.py:31: RuntimeWarning: This filename (C:\Users\msedo\Documents\Power Your Brain\Prueba 6 01_10_2025\Event_segments\cleaned_seg_002.fif) does not conform to MNE naming conventions. All raw files should end with raw.fif, raw_sss.fif, raw_tsss.fif, _meg.fif, _eeg.fif, _ieeg.fif, raw.fif.gz, raw_sss.fif.gz, raw_tsss.fif.gz, _meg.fif.gz, _eeg.fif.gz or _ieeg.fif.gz
-  raw = mne.io.read_raw_fif(
-
-============================================================
-File: cleaned_seg_002.fif
-Duration: 67.00 min
-Channels: 19
-Sampling frequency: 256.0 Hz
-Number of annotations: 0
-Surgical labels: []
-
-All annotations:
-Empty DataFrame
-Columns: [onset, duration, description]
-Index: []
-C:\Users\msedo\AppData\Roaming\JetBrains\PyCharm2026.3\scratches\scratch.py:31: RuntimeWarning: This filename (C:\Users\msedo\Documents\Power Your Brain\Prueba 6 01_10_2025\Event_segments\cleaned_seg_003.fif) does not conform to MNE naming conventions. All raw files should end with raw.fif, raw_sss.fif, raw_tsss.fif, _meg.fif, _eeg.fif, _ieeg.fif, raw.fif.gz, raw_sss.fif.gz, raw_tsss.fif.gz, _meg.fif.gz, _eeg.fif.gz or _ieeg.fif.gz
-  raw = mne.io.read_raw_fif(
-
-============================================================
-File: cleaned_seg_003.fif
-Duration: 19.00 min
-Channels: 19
-Sampling frequency: 256.0 Hz
-Number of annotations: 0
-Surgical labels: []
-
-All annotations:
-Empty DataFrame
-Columns: [onset, duration, description]
-Index: []
-C:\Users\msedo\AppData\Roaming\JetBrains\PyCharm2026.3\scratches\scratch.py:31: RuntimeWarning: This filename (C:\Users\msedo\Documents\Power Your Brain\Prueba 6 01_10_2025\Event_segments\cleaned_seg_004.fif) does not conform to MNE naming conventions. All raw files should end with raw.fif, raw_sss.fif, raw_tsss.fif, _meg.fif, _eeg.fif, _ieeg.fif, raw.fif.gz, raw_sss.fif.gz, raw_tsss.fif.gz, _meg.fif.gz, _eeg.fif.gz or _ieeg.fif.gz
-  raw = mne.io.read_raw_fif(
-
-============================================================
-File: cleaned_seg_004.fif
-Duration: 45.00 min
-Channels: 19
-Sampling frequency: 256.0 Hz
-Number of annotations: 0
-Surgical labels: []
-
-All annotations:
-Empty DataFrame
-Columns: [onset, duration, description]
-Index: []
-C:\Users\msedo\AppData\Roaming\JetBrains\PyCharm2026.3\scratches\scratch.py:31: RuntimeWarning: This filename (C:\Users\msedo\Documents\Power Your Brain\Prueba 6 01_10_2025\Event_segments\cleaned_seg_005.fif) does not conform to MNE naming conventions. All raw files should end with raw.fif, raw_sss.fif, raw_tsss.fif, _meg.fif, _eeg.fif, _ieeg.fif, raw.fif.gz, raw_sss.fif.gz, raw_tsss.fif.gz, _meg.fif.gz, _eeg.fif.gz or _ieeg.fif.gz
-  raw = mne.io.read_raw_fif(
-
-============================================================
-File: cleaned_seg_005.fif
-Duration: 21.70 min
-Channels: 19
-Sampling frequency: 256.0 Hz
-Number of annotations: 0
-Surgical labels: []
-
-All annotations:
-Empty DataFrame
-Columns: [onset, duration, description]
-Index: []
-
-Process finished with exit code 0
+Process finished with exit code 1
