@@ -1,4 +1,15 @@
-Reading 0 ... 160999  =      0.000 ...   321.998 secs...
+C:\Users\msedo\AppData\Local\anaconda3\envs\neurohoop\python.exe "C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_STIM2.py" 
+C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_STIM2.py:194: UserWarning: Aggregating 3 conflicting timestamps by median.
+  warnings.warn(f'Aggregating {len(conflicting_times)} conflicting timestamps by median.')
+Physiology: 130817 original rows; 0 invalid timestamps; 83 duplicate rows consolidated; 0 non-positive HR readings found (invalidated=True).
+Physiology timestamp range: 2026-12-15 09:02:35+00:00 2026-12-16 21:53:33+00:00
+Numeric measurements retained: {'HR(bpm)': 22074, 'SpO2(%)': 22663, 'PI(%)': 22070, 'RR(rpm)': 22428, 'PR(bpm)': 22670}
+Extracting EDF parameters from C:\Users\msedo\Documents\Power Your Brain\STIM_2_15_12_2026\baseline.edf...
+Setting channel info structure...
+Creating raw.info structure...
+C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_STIM2.py:214: RuntimeWarning: Channels contain different highpass filters. Highest filter setting will be stored.
+  raw = mne.io.read_raw_edf(edf_path, preload=True)
+Reading 0 ... 3684499  =      0.000 ...  7368.998 secs...
 <Info | 8 non-empty values
  bads: []
  ch_names: P8, T8, F8, F4, C4, P4, EOG2, EOG1, Fz, Cz, O1, Oz, O2, Pz, P3, ...
@@ -6,22 +17,39 @@ Reading 0 ... 160999  =      0.000 ...   321.998 secs...
  custom_ref_applied: False
  highpass: 0.1 Hz
  lowpass: 250.0 Hz
- meas_date: 2026-12-15 10:50:08 UTC
+ meas_date: 2026-12-15 11:09:08 UTC
  nchan: 23
  projs: []
  sfreq: 500.0 Hz
  subject_info: <subject_info | his_id: N/A>
 >
-Extracting EDF parameters from C:\Users\msedo\Documents\Power Your Brain\STIM_2_15_12_2026\baseline.edf...
+Extracting EDF parameters from C:\Users\msedo\Documents\Power Your Brain\STIM_2_15_12_2026\main.edf...
 Setting channel info structure...
 Creating raw.info structure...
-Reading 0 ... 3684499  =      0.000 ...  7368.998 secs...
-C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_Two_EDF_ClockFix.py:267: RuntimeWarning: Channels contain different highpass filters. Highest filter setting will be stored.
+Reading 0 ... 160999  =      0.000 ...   321.998 secs...
+C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_STIM2.py:269: RuntimeWarning: Channels contain different highpass filters. Highest filter setting will be stored.
   baseline_raw = mne.io.read_raw_edf(BASELINE_EDF_FILE, preload=True)
+
+========== EDF ASSIGNMENT CHECK ==========
+BASELINE: C:\Users\msedo\Documents\Power Your Brain\STIM_2_15_12_2026\main.edf
+  Start: 2026-12-15 10:50:08+00:00; end (exclusive): 2026-12-15 10:55:30+00:00; duration: 322.000 s
+                  Evento   Hora 1
+Ojos Cerrados (Baseline) 10:50:00
+          Ojos Abiertos  10:52:00
+SURGERY: C:\Users\msedo\Documents\Power Your Brain\STIM_2_15_12_2026\baseline.edf
+  Start: 2026-12-15 11:09:08+00:00; end (exclusive): 2026-12-15 13:11:57+00:00; duration: 7369.000 s
+                                Evento   Hora 1
+                     Apertura Esternal 13:17:00
+                             Disección 13:28:00
+Inicio Circulación Extracorporea (CEC) 13:42:00
+                        Clampaje Aorta 14:06:00
+                               Cirugía 14:11:00
 Traceback (most recent call last):
-  File "C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_Two_EDF_ClockFix.py", line 325, in <module>
+  File "C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_STIM2.py", line 354, in <module>
     main_start, main_onsets, main_durations, _ = annotate_recording(
                                                  ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_Two_EDF_ClockFix.py", line 300, in annotate_recording
-    raise ValueError(f'Event time {value} does not uniquely fall inside EDF starting {start}.')
-ValueError: Event time 13:17:00 does not uniquely fall inside EDF starting 2026-12-15 10:50:08+00:00.
+  File "C:\Users\msedo\Documents\Power Your Brain\CCV_Neurohoop_Physio_Laplacian_STIM2.py", line 322, in annotate_recording
+    raise ValueError(
+ValueError: Event 'Apertura Esternal' at 13:17:00 does not uniquely fall inside C:\Users\msedo\Documents\Power Your Brain\STIM_2_15_12_2026\baseline.edf. EDF interval: [2026-12-15 11:09:08+00:00, 2026-12-15 13:11:57+00:00); closest candidate onset: 7672.000 s; recording duration: 7369.000 s. Verify annotation time, EDF clock and whether this row is actually an end marker. No event was clipped or shifted.
+
+Process finished with exit code 1
